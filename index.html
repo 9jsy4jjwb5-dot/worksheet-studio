@@ -1,16 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102d48"><title>Worksheet Studio</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#152b42;background:#f3f7fa}*{box-sizing:border-box}body{margin:0;padding-bottom:70px}header{background:linear-gradient(120deg,#102d48,#155d69);color:white;padding:32px 20px 24px;border-radius:0 0 28px 28px}header h1{margin:0 0 6px;font-size:28px}header p{margin:0;opacity:.84;font-size:14px}.wrap{max-width:760px;margin:auto;padding:20px 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:white;border:1px solid #e0e9ee;border-radius:17px;padding:17px 13px;text-align:left;color:#173d50;min-height:118px;cursor:pointer}.tile strong{display:block;font-size:15px;margin:8px 0 5px}.tile small{color:#647786;line-height:1.4}.tile .emoji{font-size:25px}.tile.active{outline:2px solid #087f87;background:#f0fafa}.panel{background:white;border:1px solid #dce7eb;border-radius:20px;padding:20px;margin-top:20px;box-shadow:0 3px 15px #173d500a}h2{font-size:20px;margin:0 0 8px}.muted{color:#647786;font-size:14px;line-height:1.5}.upload{display:block;border:2px dashed #9abfc5;background:#f5fbfc;border-radius:16px;text-align:center;padding:24px 12px;margin-top:16px;cursor:pointer}.upload b{display:block;margin-bottom:5px}.upload input{display:none}.btn{border:0;background:#087e87;color:white;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:650;cursor:pointer}.btn:disabled{opacity:.4;cursor:default}.secondary{background:#e8f2f3;color:#17434b}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:16px}.page{border:1px solid #dce7eb;border-radius:12px;overflow:hidden;background:#fafafa}.page img{display:block;width:100%;height:160px;object-fit:contain;background:#f5f5f5}.page label{display:block;padding:8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.actions{display:flex;justify-content:space-around;padding:0 4px 9px}.actions button{border:0;background:#e8f2f3;color:#194652;border-radius:8px;padding:6px 9px}.notice{background:#f2f6f8;padding:12px;border-radius:12px;font-size:13px;color:#465b69;line-height:1.5;margin-top:16px}.status{font-size:13px;color:#126b6e;margin-top:12px}.pdf-actions{margin-top:15px;padding:15px;border:1px solid #c8e0e4;border-radius:14px;background:#f3fbfc}.pdf-actions a{display:inline-block;text-decoration:none}.pdf-actions .hint{margin:9px 0 0;font-size:13px;color:#4b6470;line-height:1.5}.corner-wrap{position:relative;width:100%}.corner-overlay{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.clean-canvas{display:block;width:100%;height:auto;touch-action:none;border:1px solid #dce7eb;border-radius:10px;background:white}.clean-controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.clean-controls label{font-size:14px}.crop-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.crop-grid label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#43596a}.crop-grid input{width:100%}.clean-note{font-size:13px;color:#5d7080;line-height:1.5}.hidden{display:none}footer{text-align:center;color:#80919a;font-size:12px;padding:10px 20px}
-</style></head><body><header><h1>Worksheet Studio</h1><p>Scan, clean, convert and combine worksheets</p></header><main class="wrap"><div class="grid" id="features"><button class="tile" id="wholeTile"><span class="emoji">✨</span><strong>Scan Worksheet</strong><small>Take a photo or choose one. Preview a full-page scan.</small></button><button class="tile active" data-mode="combine"><span class="emoji">📚</span><strong>Combine Worksheets</strong><small>Arrange pages and save as PDF</small></button><button class="tile" data-mode="clean"><span class="emoji">✨</span><strong>Erase Pen Marks</strong><small>Colour mark removal + manual eraser</small></button><button class="tile" data-mode="word"><span class="emoji">📝</span><strong>Scan to Word</strong><small>Editable text and original image regions</small></button><button class="tile" data-mode="ppt"><span class="emoji">📊</span><strong>Scan to PowerPoint</strong><small>Editable slide objects and diagrams</small></button><button class="tile" id="editableTile"><span class="emoji">✏️</span><strong>Editable Worksheet</strong><small>Select, edit and delete items</small></button></div><section class="panel hidden" id="wholePanel"><h2>Scan Worksheet</h2>
-<p class="muted">Take a worksheet photo with all four edges visible, or choose one you already took. The scanner straightens supported photos before cleaning, without rearranging questions.</p>
-<div class="row"><label class="btn upload" style="margin:0;border:0;background:#087e87;color:white;padding:13px 16px"><b style="margin:0">Scan with camera</b><input id="wholeCamera" aria-label="Scan with camera" type="file" accept="image/*" capture="environment"></label><label class="btn secondary upload" style="margin:0;border:0;padding:13px 16px"><b style="margin:0">Choose photo</b><input id="wholeFile" aria-label="Choose photo" type="file" accept="image/*"></label></div><p class="muted">Keep the page flat on a contrasting surface. All processing stays on this device.</p>
-<p id="wholeStatus" class="status" aria-live="polite">Choose one photo to start.</p>
+</style></head><body><header><h1>Worksheet Studio</h1><p>Scan, clean, convert and combine worksheets</p></header><main class="wrap"><div class="grid" id="features"><button class="tile" id="wholeTile"><span class="emoji">✨</span><strong>Scan Worksheet</strong><small>Take a photo or choose one. Preview a full-page scan.</small></button><button class="tile active" data-mode="combine"><span class="emoji">📚</span><strong>Combine Worksheets</strong><small>Arrange pages and save as PDF</small></button><button class="tile" data-mode="clean"><span class="emoji">✨</span><strong>Erase Pen Marks</strong><small>Colour mark removal + manual eraser</small></button><button class="tile" data-mode="word"><span class="emoji">📝</span><strong>Scan to Word</strong><small>Editable text and original image regions</small></button><button class="tile" data-mode="ppt"><span class="emoji">📊</span><strong>Scan to PowerPoint</strong><small>Editable slide objects and diagrams</small></button><button class="tile" id="editableTile"><span class="emoji">✏️</span><strong>Editable Worksheet</strong><small>Select, edit and delete items</small></button></div><section class="panel hidden" id="wholePanel"><h2>Scan worksheets</h2>
+<p class="muted">Scan the whole page, check the preview, and keep adding pages. Save all selected pages together, in the order shown below.</p>
+<div class="row"><label class="btn upload" style="margin:0;border:0;background:#087e87;color:white;padding:13px 16px"><b style="margin:0">Scan with camera</b><input id="wholeCamera" aria-label="Scan with camera" type="file" accept="image/*" capture="environment"></label><label class="btn secondary upload" style="margin:0;border:0;padding:13px 16px"><b style="margin:0">Choose photos</b><input id="wholeFile" aria-label="Choose photos" type="file" accept="image/*" multiple></label></div>
+<p id="wholeStatus" class="status" aria-live="polite">Choose a worksheet photo to start.</p>
 <div id="wholeResults" class="hidden">
-<div class="row"><button class="btn secondary" id="wholeCompare" type="button" aria-pressed="false">Show original</button><label>Ink to remove <select id="wholeInk"><option value="red">Red</option><option value="redBlue">Red and blue</option><option value="none">None</option></select></label></div>
-<p class="clean-note">Check the preview if the worksheet has printed colour, or choose <strong>None</strong> to keep it. Dark handwriting that looks like print, especially over a question, may remain.</p>
-<label class="clean-note"><input id="wholePencil" type="checkbox"> Try lifting faint pencil (can also lighten faint print)</label>
-<label class="clean-note"><input id="wholeAutoCrop" type="checkbox" checked> Auto-crop and straighten</label><p id="wholeCropStatus" class="clean-note"></p><p id="wholeView" class="status">Cleaned preview</p><canvas id="wholeCanvas" style="display:block;width:100%;height:auto;border:1px solid #ccd5dd;border-radius:10px;background:white" aria-label="Worksheet preview"></canvas>
-<div class="row"><label>Format <select id="wholeFormat"><option value="pdf">Printable A4 PDF</option><option value="png">PNG image</option></select></label><button class="btn" id="wholeSave" type="button" disabled>Share / Save clean page</button></div>
-</div></section><section class="panel" id="mainPanel"><h2 id="modeTitle">Combine Worksheets</h2><p class="muted" id="modeDesc">Add worksheet photos or images, change their order, and export them together as an A4 PDF. Your images stay on your device.</p><label class="upload"><b>＋ Add worksheet photos or PDFs</b><span class="muted">Choose multiple images or PDF files</span><input type="file" id="files" accept="image/*,application/pdf,.pdf" multiple></label><div id="count" class="status">No pages added yet.</div><div class="pages" id="pages"></div><div class="row"><button class="btn" id="export" disabled>Export combined PDF</button><button class="btn secondary" id="clear" disabled>Clear pages</button></div><div class="notice" id="notice">Reorder photos or whole PDF files, then save a single PDF. Photos are fitted to A4 and existing PDF pages keep their size. All processing happens in your browser.</div><div id="status" class="status" aria-live="polite"></div><div id="pdfActions" class="pdf-actions hidden"><strong>✓ PDF ready</strong><div class="row"><a id="previewPdf" class="btn secondary" target="_blank" rel="noopener">Preview PDF</a><button class="btn" id="sharePdf">Share / Save PDF</button></div><p class="hint" id="shareHint">On iPhone, tap Share / Save PDF → Save to Files. If sharing is unavailable, the app downloads one PDF.</p></div></section><section class="panel hidden" id="cleanPanel"><h2>Erase Pen Marks</h2><p class="muted">Choose one worksheet image. Select the four page corners to straighten your photo, then remove red correction ticks (printed red content may also be affected). Black handwriting can be erased manually in blank areas. No files leave your device.</p><label class="upload"><b>＋ Choose worksheet photo</b><span class="muted">Photo Library or Files · One image</span><input type="file" id="cleanFile" accept="image/*"></label><div id="cleanStatus" class="status" aria-live="polite">No worksheet selected.</div><div id="cleanEditor" class="hidden"><div class="clean-controls"><button class="btn secondary" id="cropToggle">Select 4 corners</button><button class="btn secondary hidden" id="applyCrop">Straighten & Crop</button><button class="btn secondary hidden" id="cancelCrop">Cancel crop</button></div><p id="cornerHint" class="muted hidden">Drag the four numbered circles to the page corners. Use two fingers to zoom Safari if needed. Tap Straighten & Crop when aligned.</p><div class="clean-controls"><button class="btn" id="removeColours">Remove red ticks</button><button class="btn secondary" id="compareClean" disabled>Before / After</button><button class="btn secondary" id="undoClean">Undo</button><button class="btn secondary" id="resetClean">Original</button></div><div class="clean-controls"><label for="redSensitivity">Red detection: <strong id="redLabel">Medium</strong></label><input type="range" id="redSensitivity" min="1" max="3" value="2"></div><div class="clean-controls"><label for="brushSize">Manual eraser size: <strong id="brushLabel">18</strong></label><input type="range" id="brushSize" min="5" max="65" value="18"></div><div class="corner-wrap" id="cornerWrap"><canvas id="cleanCanvas" class="clean-canvas"></canvas><canvas id="cornerOverlay" class="corner-overlay hidden"></canvas></div><div id="comparePanel" class="hidden" style="margin:12px 0;padding:10px;background:#f3f7fa;border-radius:12px"><p class="muted" style="margin:0 0 8px">Before (left) / After (right). The main editor keeps your cleaned result.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><canvas id="beforeCanvas" style="width:100%;height:auto;background:white"></canvas><canvas id="afterCanvas" style="width:100%;height:auto;background:white"></canvas></div></div><p class="muted">Drag your finger over unwanted marks to erase them to white. Avoid printed text and diagrams. Use Undo if needed.</p><div class="row"><button class="btn" id="saveClean">Share / Save cleaned image</button><button class="btn secondary" id="cleanToEditor">Use cleaned photo in editor</button></div></div></section><section class="panel hidden" id="editablePanel"><h2>Editable Worksheet</h2><p class="muted">Recognise printed text as selectable objects. The original photo is retained underneath; delete a selected item to cover its original region. Draw a rectangle around handwriting or other unrecognised items.</p><label class="upload"><b>＋ Choose worksheet photo</b><input id="edFile" type="file" accept="image/*"></label><div class="row"><button class="btn secondary" id="edCrop" disabled>Crop 4 corners</button><button class="btn secondary" id="edEnhance" disabled>Preview enhanced scan</button><button class="btn" id="edScan" disabled>Recognise text</button><button class="btn secondary" id="edSelect">Select items</button><button class="btn secondary" id="edRegion">Mark region</button></div><p class="status" id="edStatus">Choose a photo first.</p><div id="edStage" style="position:relative;touch-action:none"><canvas id="edCanvas" style="display:block;width:100%;height:auto"></canvas><canvas id="edOverlay" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas></div><div class="row"><button class="btn secondary" id="edEdit" disabled>Edit text</button><button class="btn secondary" id="edDelete" disabled>Delete selected</button><button class="btn secondary" id="edUndo" disabled>Undo</button></div><textarea id="edText" class="hidden" style="width:100%;min-height:80px;font-size:16px"></textarea><button class="btn hidden" id="edApply">Apply text</button><p class="muted">OCR needs internet to load its free recognition engine. Handwriting and diagrams may require manual region selection. Deleted areas are covered in white; overlapping printed content may also be covered.</p><button class="btn" id="edSave" disabled>Share / Save worksheet image</button><div class="row"><button class="btn" id="hybridStart">Hybrid Worksheet</button><button class="btn" id="rebuild">Reconstruct Worksheet</button></div><div id="reviewPanel" class="hidden"><h2>Review recognised items</h2><p class="muted">Compare each item with its original image. Uncheck handwriting or unwanted text. Correct fractions manually or retain the original image region.</p><div class="row"><button class="btn secondary" id="keepAll">Keep all</button><button class="btn secondary" id="skipLow">Uncheck uncertain</button></div><div class="row"><label>Layout <select id="layoutMode"><option value="exam">Exam paper layout</option><option value="original">Original layout</option></select></label><label>Font (pt) <input id="fontPt" type="number" min="9" max="16" value="12" style="width:65px"></label><label>Working space <select id="workSpace"><option value="150">Normal</option><option value="80">Compact</option><option value="220">Large</option></select></label></div><div id="reviewList"></div><button class="btn" id="buildReviewed">Create clean page</button></div><div id="rePanel" class="hidden"><h2 style="margin-top:20px">Clean A4 editor</h2><p class="muted">Review recognised text against the original. Unrecognised diagrams can be copied using Add image region. Handwriting recognised as text must be deleted manually.</p><div class="row"><button class="btn secondary" id="reOriginal">Original mode</button><button class="btn secondary" id="rePreview">Preview</button><button class="btn secondary" id="reUndo">Undo</button><button class="btn secondary" id="reRedo">Redo</button></div><div class="row"><button class="btn" id="reAdd">Add text</button><button class="btn" id="reLine">Add answer line</button><button class="btn" id="reImage">Add image region</button></div><div class="row"><label>Crop background <select id="regionTone"><option value="gentle">Gentle</option><option value="original">Original</option><option value="strong">Stronger</option></select></label><label>Question spacing <select id="hybridGap"><option value="52">Normal</option><option value="20">Compact</option><option value="105">Large</option></select></label><label>Crop placement <select id="hybridPlacement"><option value="stack">Fit &amp; stack</option><option value="original">Keep scan positions</option></select></label><button class="btn secondary" id="reArrange">Align questions</button></div><p id="reStatus" class="status" aria-live="polite"></p><canvas id="reCanvas" style="width:100%;height:auto;border:1px solid #ccd5dd;touch-action:none;background:white"></canvas><div id="reControls" class="hidden"><textarea id="reText" style="width:100%;min-height:65px;font-size:16px"></textarea><div class="row"><button class="btn" id="reApply">Apply text</button><button class="btn secondary" id="reSmall">Smaller</button><button class="btn secondary" id="reLarge">Larger</button><button class="btn secondary" id="reConvert">Replace image with text</button><button class="btn secondary" id="reDelete">Delete</button></div></div><div class="row"><label>Format <select id="worksheetFormat"><option value="word">Word (.docx)</option><option value="ppt">PowerPoint (.pptx)</option><option value="pdf">PDF</option><option value="png">PNG</option></select></label><button class="btn secondary" id="prepareWorksheet">Prepare file</button><button class="btn" id="sendWorksheet" disabled>Share / Save file</button></div></div></section></main><footer>Worksheet Studio · Free local editor V14 scanner preview</footer><script>
+<h3>Pages and order</h3><ol id="wbPages" style="list-style:none;padding:0;display:grid;gap:8px"></ol>
+<div class="row">
+<label>Look <select id="wbPrint"><option value="fresh">Fresh print (preview)</option><option value="scan">Keep scan appearance</option></select></label>
+<label>Ink colour <select id="wbInk"><option value="red">Red</option><option value="redBlue">Red and blue</option><option value="none">Keep colour marks</option></select></label>
+<button class="btn secondary" id="wbClean" type="button">Rebuild this preview</button><button class="btn secondary" id="wbCompare" type="button">Show original</button></div>
+<p id="wholeCropStatus" class="clean-note"></p>
+<p id="wholeView" class="status">Clean preview</p><canvas id="wholeCanvas" style="display:block;width:100%;height:auto;border:1px solid #ccd5dd;border-radius:10px;background:white" aria-label="Worksheet preview"></canvas>
+<div class="row"><label>Export as <select id="wbFormat"><option value="pdf">One A4 PDF</option><option value="word">Editable Word (.docx)</option></select></label><button class="btn secondary" id="wbReview" type="button">Read and review Word text</button></div>
+<div id="wbReviewPanel" class="hidden">
+<p class="muted">Check the text and maths of this page. For a stacked fraction in Word, type <code>[[3/8]]</code>. Use a reference scan to keep exact figures and layout.</p>
+<textarea id="wbText" rows="7" style="width:100%;font-size:16px" aria-label="Editable text of this page"></textarea>
+<label><input type="checkbox" id="wbApproved"> I checked this page against the scan</label><br>
+<label><input type="checkbox" id="wbReference"> Include a scan copy after each editable page</label></div>
+<div class="row"><button class="btn secondary" id="wbBuild" type="button">Prepare combined file</button><button class="btn" id="wbSend" type="button" disabled>Share / Save one file</button></div>
+</div></section><section class="panel" id="mainPanel"><h2 id="modeTitle">Combine Worksheets</h2><p class="muted" id="modeDesc">Add worksheet photos or images, change their order, and export them together as an A4 PDF. Your images stay on your device.</p><label class="upload"><b>＋ Add worksheet photos or PDFs</b><span class="muted">Choose multiple images or PDF files</span><input type="file" id="files" accept="image/*,application/pdf,.pdf" multiple></label><div id="count" class="status">No pages added yet.</div><div class="pages" id="pages"></div><div class="row"><button class="btn" id="export" disabled>Export combined PDF</button><button class="btn secondary" id="clear" disabled>Clear pages</button></div><div class="notice" id="notice">Reorder photos or whole PDF files, then save a single PDF. Photos are fitted to A4 and existing PDF pages keep their size. All processing happens in your browser.</div><div id="status" class="status" aria-live="polite"></div><div id="pdfActions" class="pdf-actions hidden"><strong>✓ PDF ready</strong><div class="row"><a id="previewPdf" class="btn secondary" target="_blank" rel="noopener">Preview PDF</a><button class="btn" id="sharePdf">Share / Save PDF</button></div><p class="hint" id="shareHint">On iPhone, tap Share / Save PDF → Save to Files. If sharing is unavailable, the app downloads one PDF.</p></div></section><section class="panel hidden" id="cleanPanel"><h2>Erase Pen Marks</h2><p class="muted">Choose one worksheet image. Select the four page corners to straighten your photo, then remove red correction ticks (printed red content may also be affected). Black handwriting can be erased manually in blank areas. No files leave your device.</p><label class="upload"><b>＋ Choose worksheet photo</b><span class="muted">Photo Library or Files · One image</span><input type="file" id="cleanFile" accept="image/*"></label><div id="cleanStatus" class="status" aria-live="polite">No worksheet selected.</div><div id="cleanEditor" class="hidden"><div class="clean-controls"><button class="btn secondary" id="cropToggle">Select 4 corners</button><button class="btn secondary hidden" id="applyCrop">Straighten & Crop</button><button class="btn secondary hidden" id="cancelCrop">Cancel crop</button></div><p id="cornerHint" class="muted hidden">Drag the four numbered circles to the page corners. Use two fingers to zoom Safari if needed. Tap Straighten & Crop when aligned.</p><div class="clean-controls"><button class="btn" id="removeColours">Remove red ticks</button><button class="btn secondary" id="compareClean" disabled>Before / After</button><button class="btn secondary" id="undoClean">Undo</button><button class="btn secondary" id="resetClean">Original</button></div><div class="clean-controls"><label for="redSensitivity">Red detection: <strong id="redLabel">Medium</strong></label><input type="range" id="redSensitivity" min="1" max="3" value="2"></div><div class="clean-controls"><label for="brushSize">Manual eraser size: <strong id="brushLabel">18</strong></label><input type="range" id="brushSize" min="5" max="65" value="18"></div><div class="corner-wrap" id="cornerWrap"><canvas id="cleanCanvas" class="clean-canvas"></canvas><canvas id="cornerOverlay" class="corner-overlay hidden"></canvas></div><div id="comparePanel" class="hidden" style="margin:12px 0;padding:10px;background:#f3f7fa;border-radius:12px"><p class="muted" style="margin:0 0 8px">Before (left) / After (right). The main editor keeps your cleaned result.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><canvas id="beforeCanvas" style="width:100%;height:auto;background:white"></canvas><canvas id="afterCanvas" style="width:100%;height:auto;background:white"></canvas></div></div><p class="muted">Drag your finger over unwanted marks to erase them to white. Avoid printed text and diagrams. Use Undo if needed.</p><div class="row"><button class="btn" id="saveClean">Share / Save cleaned image</button><button class="btn secondary" id="cleanToEditor">Use cleaned photo in editor</button></div></div></section><section class="panel hidden" id="editablePanel"><h2>Editable Worksheet</h2><p class="muted">Recognise printed text as selectable objects. The original photo is retained underneath; delete a selected item to cover its original region. Draw a rectangle around handwriting or other unrecognised items.</p><label class="upload"><b>＋ Choose worksheet photo</b><input id="edFile" type="file" accept="image/*"></label><div class="row"><button class="btn secondary" id="edCrop" disabled>Crop 4 corners</button><button class="btn secondary" id="edEnhance" disabled>Preview enhanced scan</button><button class="btn" id="edScan" disabled>Recognise text</button><button class="btn secondary" id="edSelect">Select items</button><button class="btn secondary" id="edRegion">Mark region</button></div><p class="status" id="edStatus">Choose a photo first.</p><div id="edStage" style="position:relative;touch-action:none"><canvas id="edCanvas" style="display:block;width:100%;height:auto"></canvas><canvas id="edOverlay" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas></div><div class="row"><button class="btn secondary" id="edEdit" disabled>Edit text</button><button class="btn secondary" id="edDelete" disabled>Delete selected</button><button class="btn secondary" id="edUndo" disabled>Undo</button></div><textarea id="edText" class="hidden" style="width:100%;min-height:80px;font-size:16px"></textarea><button class="btn hidden" id="edApply">Apply text</button><p class="muted">OCR needs internet to load its free recognition engine. Handwriting and diagrams may require manual region selection. Deleted areas are covered in white; overlapping printed content may also be covered.</p><button class="btn" id="edSave" disabled>Share / Save worksheet image</button><div class="row"><button class="btn" id="hybridStart">Hybrid Worksheet</button><button class="btn" id="rebuild">Reconstruct Worksheet</button></div><div id="reviewPanel" class="hidden"><h2>Review recognised items</h2><p class="muted">Compare each item with its original image. Uncheck handwriting or unwanted text. Correct fractions manually or retain the original image region.</p><div class="row"><button class="btn secondary" id="keepAll">Keep all</button><button class="btn secondary" id="skipLow">Uncheck uncertain</button></div><div class="row"><label>Layout <select id="layoutMode"><option value="exam">Exam paper layout</option><option value="original">Original layout</option></select></label><label>Font (pt) <input id="fontPt" type="number" min="9" max="16" value="12" style="width:65px"></label><label>Working space <select id="workSpace"><option value="150">Normal</option><option value="80">Compact</option><option value="220">Large</option></select></label></div><div id="reviewList"></div><button class="btn" id="buildReviewed">Create clean page</button></div><div id="rePanel" class="hidden"><h2 style="margin-top:20px">Clean A4 editor</h2><p class="muted">Review recognised text against the original. Unrecognised diagrams can be copied using Add image region. Handwriting recognised as text must be deleted manually.</p><div class="row"><button class="btn secondary" id="reOriginal">Original mode</button><button class="btn secondary" id="rePreview">Preview</button><button class="btn secondary" id="reUndo">Undo</button><button class="btn secondary" id="reRedo">Redo</button></div><div class="row"><button class="btn" id="reAdd">Add text</button><button class="btn" id="reLine">Add answer line</button><button class="btn" id="reImage">Add image region</button></div><div class="row"><label>Crop background <select id="regionTone"><option value="gentle">Gentle</option><option value="original">Original</option><option value="strong">Stronger</option></select></label><label>Question spacing <select id="hybridGap"><option value="52">Normal</option><option value="20">Compact</option><option value="105">Large</option></select></label><label>Crop placement <select id="hybridPlacement"><option value="stack">Fit &amp; stack</option><option value="original">Keep scan positions</option></select></label><button class="btn secondary" id="reArrange">Align questions</button></div><p id="reStatus" class="status" aria-live="polite"></p><canvas id="reCanvas" style="width:100%;height:auto;border:1px solid #ccd5dd;touch-action:none;background:white"></canvas><div id="reControls" class="hidden"><textarea id="reText" style="width:100%;min-height:65px;font-size:16px"></textarea><div class="row"><button class="btn" id="reApply">Apply text</button><button class="btn secondary" id="reSmall">Smaller</button><button class="btn secondary" id="reLarge">Larger</button><button class="btn secondary" id="reConvert">Replace image with text</button><button class="btn secondary" id="reDelete">Delete</button></div></div><div class="row"><label>Format <select id="worksheetFormat"><option value="word">Word (.docx)</option><option value="ppt">PowerPoint (.pptx)</option><option value="pdf">PDF</option><option value="png">PNG</option></select></label><button class="btn secondary" id="prepareWorksheet">Prepare file</button><button class="btn" id="sendWorksheet" disabled>Share / Save file</button></div></div></section></main><footer>Worksheet Studio · Scan, review and export preview</footer><script>
 const engines={
  word:['docx','https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.iife.js','sha384-HWC8sFPgg/WYrr43jIR6e0YIKgPkS3VLdteGgh9MFlUet3xdAVEM8YS69xP4Puse'],
  ppt:['PptxGenJS','https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js','sha384-qb0Xhi7LLYpvW1HCK6oMrmDLSY9sy7vwm6ZlV6KjtrlL9yg30+YN4neTwnmX+Kp8'],
@@ -337,9 +346,7 @@ $('sendWorksheet').onclick=async()=>{
 
 (()=>{
  const $=id=>document.getElementById(id), cv=$('wholeCanvas'), g=cv.getContext('2d',{willReadFrequently:true});
- let original=null,scan=null,cleaned=null,ready=null,rev=0,showOriginal=false,timer;
  const status=t=>$('wholeStatus').textContent=t;
- const photoFiles=$('wholeFile');
  // Only crop when the four paper edges have enough independent support.
  function findPaper(src){
   const small=document.createElement('canvas'),k=Math.min(1,420/Math.max(src.width,src.height));
@@ -425,13 +432,6 @@ $('sendWorksheet').onclick=async()=>{
  }
  $('wholeTile').onclick=showWhole;
  document.querySelectorAll('.tile:not(#wholeTile)').forEach(t=>t.addEventListener('click',()=>$('wholePanel').classList.add('hidden')));
- function paint(){
-  if(!original||!cleaned)return;
-  const frame=showOriginal?original:cleaned; if(cv.width!==frame.width||cv.height!==frame.height){cv.width=frame.width;cv.height=frame.height;} g.putImageData(frame,0,0);
-  $('wholeCompare').setAttribute('aria-pressed',String(showOriginal));
-  $('wholeCompare').textContent=showOriginal?'Show cleaned page':'Show original';
-  $('wholeView').textContent=showOriginal?'Original photo':'Cleaned preview';
- }
  function separateInk(r,g,b,mode){
   const red=(r-b>=13&&r-g>=14&&r>=1.12*Math.max(g,b));
   const blue=(b-r>=16&&b-g>=9&&b>=1.10*Math.max(r,g));
@@ -483,60 +483,333 @@ $('sendWorksheet').onclick=async()=>{
   }
   return {out,removed};
  }
- function blobFrom(c){return new Promise((ok,bad)=>c.toBlob(b=>b?ok(b):bad(Error('The image could not be saved.')),'image/png'));}
- async function prepare(presentRevision){
-  const oc=document.createElement('canvas');oc.width=cleaned.width;oc.height=cleaned.height;oc.getContext('2d').putImageData(cleaned,0,0);
-  const png=await blobFrom(oc); if(presentRevision!==rev)return;
-  if($('wholeFormat').value==='png')ready=new File([png],'Clean_Worksheet.png',{type:'image/png'});
-  else{
-   const url=URL.createObjectURL(png);
-   try{const pdf=await makePdf([{url}]);if(presentRevision!==rev)return;ready=new File([pdf],'Clean_Worksheet.pdf',{type:'application/pdf'});}
-   finally{URL.revokeObjectURL(url);}
+ function printLuma(src){
+  const d=src.data, out=new Uint8Array(src.width*src.height);
+  for(let i=0,j=0;i<out.length;i++,j+=4)out[i]=Math.round(.213*d[j]+.715*d[j+1]+.072*d[j+2]);
+  return out;
+ }
+ function ocrLines(data){
+  let lines=Array.isArray(data.lines)&&data.lines.length?data.lines:(data.blocks||[]).flatMap(b=>(b.paragraphs||[]).flatMap(p=>p.lines||[]));
+  return lines.filter(l=>l.bbox&&l.text?.trim()).map(l=>({text:l.text.trim(),box:l.bbox,words:(l.words||[]).filter(w=>w.bbox&&w.text?.trim())})).sort((a,b)=>a.box.y0-b.box.y0||a.box.x0-b.box.x0);
+ }
+ function selectPrintZones(img,lines){
+  const {width:w,height:h}=img, luma=printLuma(img), n=Math.max(1,Math.round(h*.002));
+  const ink=(x,y)=>luma[y*w+x]<163;
+  const strength=(y,left,right)=>{
+   let hit=0,used=0;
+   for(let x=Math.max(0,left);x<Math.min(right,w);x+=2){used++;for(let v=Math.max(0,y-n);v<=Math.min(h-1,y+n);v++)if(ink(x,v)){hit++;break;}}
+   return used?hit/used:0;
+  };
+  const paragraph=lines.filter(l=>l.words.filter(z=>(z.confidence??0)>=56&&/[A-Za-z]{2}/.test(z.text)).length>=4);
+  const anchor=lines.flatMap(l=>l.words).find(z=>/^ans[:.]?$/i.test(z.text)&&(z.confidence??0)>=58&&z.bbox.x0>w*.46);
+  if(!anchor||!paragraph.length)return {zones:[],working:0,structured:false};
+  const box=anchor.bbox,left=box.x0,right=w-Math.round(w*.115),relative=box.y1-box.y0;
+  if(right-left<w*.12)return {zones:[],working:0,structured:false};
+  function answerRule(from,to){
+   const mid=Math.round((from+to)/2),xs=Math.max(left+Math.round(w*.072),box.x1+10),xe=right-Math.round(w*.027);
+   let val=.48, row=-1;
+   for(let y=Math.max(n+1,from);y<Math.min(h-n-1,to);y++){const z=strength(y,xs,xe);
+    if(z>val||z===val&&Math.abs(y-mid)<Math.abs(row-mid)){val=z;row=y;}}
+   return row;
   }
-  if(presentRevision===rev){$('wholeSave').disabled=false;status('Clean page ready. Compare with the original, then share or save.');}
+  const first=answerRule(box.y0,box.y1+Math.ceil(relative*.70));
+  if(first<0)return {zones:[],working:0,structured:false};
+  const dividers=[];
+  for(let y=Math.round(h*.13);y<h*.91;y++){
+   if(strength(y,Math.round(w*.22),Math.round(w*.85))>.80){
+    if(dividers.length&&y-dividers.at(-1).end<Math.max(4,n*2))dividers.at(-1).end=y;
+    else dividers.push({start:y,end:y});
+   }
+  }
+  const rules=[first];
+  for(const q of dividers){
+   const dv=Math.round((q.start+q.end)/2);
+   if(rules.some(y=>Math.abs(y-dv)<h*.045))continue;
+   const y=answerRule(dv-Math.round(h*.028),dv-Math.round(h*.009));
+   if(y>0&&rules.every(z=>Math.abs(y-z)>h*.075))rules.push(y);
+  }
+  const zones=[];let working=0;
+  for(const y of rules.sort((a,b)=>a-b)){
+   const under=dividers.some(d=>d.start>y+Math.round(h*.006)&&d.start<y+Math.round(h*.039));
+   if(!under)continue;
+   const allowed=paragraph.filter(l=>l.box.y1<y-h*.04);
+   if(!allowed.length)continue;
+   const ty=Math.max(...allowed.map(l=>l.box.y1))+Math.round(h*.023);
+   const ax1=Math.max(box.x1+Math.round(w*.018),left+Math.round(w*.060));
+   const ax2=Math.min(right-Math.round(w*.027),left+Math.round(w*.178));
+   if(ax2>ax1)zones.push({x0:ax1,x1:ax2,y0:Math.max(0,y-Math.round(h*.025)),y1:y-Math.max(2,n+1)});
+   const zx=Math.round(w*.155),zx2=right-Math.round(w*.026),zy2=y-Math.round(h*.024);
+   if(zy2-ty<h*.049)continue;
+   // Keep a work area if it contains obvious printed rules, a box/diagram, or reliable text.
+   let geometry=false;
+   for(let yy=ty;yy<zy2&&!geometry;yy+=Math.max(1,n)){
+    if(strength(yy,zx,zx2)>.30)geometry=true;
+   }
+   for(let xx=zx;xx<zx2&&!geometry;xx+=3){
+    let run=0;
+    for(let yy=ty;yy<zy2;yy++){let a=!!(ink(xx,yy)||ink(xx+1,yy));
+      run=a?run+1:0;if(run>Math.max(39,(zy2-ty)*.26)){geometry=true;break;}}
+   }
+   if(geometry||paragraph.some(p=>p.box.y0>=ty&&p.box.y1<=zy2))continue;
+   zones.push({x0:zx,x1:zx2,y0:ty,y1:zy2});
+   if(left-zx>w*.15)zones.push({x0:zx,x1:left-Math.round(w*.014),y0:zy2,y1:y-Math.round(h*.006)});
+   working++;
+  }
+  const structured=working>=2;
+   // The header is retained except in the noisy outer margin. On a recognized
+   // layout, only a corner well outside the text columns is suppressed.
+   if(structured){
+    const first=paragraph[0].box,leftMargin=Math.max(10, Math.min(first.x0-Math.round(w*.025),Math.round(w*.185)));
+    zones.push({x0:0,x1:leftMargin,y0:0,y1:h});
+    zones.push({x0:Math.round(w*.965),x1:w,y0:0,y1:h});
+    const headerBottom=Math.max(Math.round(h*.025),Math.round(first.y0-h*.011));
+    const trustedHeader=lines.filter(l=>l.box.y1<=headerBottom&&(
+      l.words.some(z=>(z.confidence??0)>=50&&/^(www\.|https?:|[^\s]+\.(?:com|org|edu)(?:\.|$))/i.test(z.text))||
+      l.words.filter(z=>(z.confidence??0)>=82&&/[A-Za-z]{2}/.test(z.text)).length>=3
+    ));
+    // Only constrain the unprinted header if a real header or credit was identified.
+    if(trustedHeader.length){
+     const keep=trustedHeader.map(l=>({x0:l.box.x0-Math.round(w*.008),x1:l.box.x1+Math.round(w*.037),y0:l.box.y0-5,y1:l.box.y1+4}));
+     zones.push({x0:leftMargin,x1:w,y0:0,y1:headerBottom,except:keep});
+    }
+   }
+   return {zones,working,structured};
  }
- function runAgain(reprocess=true){
-  if(!original)return;
-  const current=++rev;ready=null;$('wholeSave').disabled=true;status('Cleaning the whole page…');
-  clearTimeout(timer);timer=setTimeout(async()=>{
-   if(current!==rev)return;
-   try{
-    if(reprocess||!cleaned){cleaned=cleanPage(($('wholeAutoCrop').checked&&scan)||original,$('wholeInk').value,$('wholePencil').checked).out;showOriginal=false;paint();}
-    await prepare(current);
-   }catch(e){if(current===rev)status('Could not prepare the clean page: '+e.message);}
-  },40);
+ function freshScan(img,lines){
+  const {width:w,height:h}=img, luma=printLuma(img), out=g.createImageData(w,h), d=out.data;
+  const {zones,working,structured}=selectPrintZones(img,lines);
+  // A sparse page mask is derived from source pixels; never transcribe or redraw printed glyphs.
+  const size=44, cols=Math.ceil(w/size),rows=Math.ceil(h/size),bg=new Uint8Array(cols*rows),hs=new Uint16Array(256);
+  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+   hs.fill(0);let terms=0,count=0,pc=249;
+   for(let y=row*size;y<Math.min(h,(row+1)*size);y+=3)for(let x=col*size;x<Math.min(w,(col+1)*size);x+=3){hs[luma[y*w+x]]++;terms++;}
+   for(let n=0;n<256;n++){count+=hs[n];if(count>=terms*.87){pc=n;break;}}
+   bg[row*cols+col]=pc;
+  }
+  const cropPadX=Math.max(3,Math.round(w*.012)),cropPadY=Math.max(3,Math.round(h*.010));
+  for(let y=0;y<h;y++){
+   const ry=Math.max(0,Math.min(rows-1,y/size-.5)),y0=Math.floor(ry),y1=Math.min(rows-1,y0+1),dy=ry-y0;
+   const spans=zones.filter(a=>y>=a.y0&&y<=a.y1);
+   for(let x=0;x<w;x++){
+    const p=y*w+x,i=p*4,safe=spans.some(a=>x>=a.x0&&x<a.x1&&!(a.except||[]).some(k=>x>=k.x0&&x<k.x1&&y>=k.y0&&y<=k.y1));
+    const rx=Math.max(0,Math.min(cols-1,x/size-.5)),x0=Math.floor(rx),x1=Math.min(cols-1,x0+1),dx=rx-x0;
+    const paper=(1-dy)*((1-dx)*bg[y0*cols+x0]+dx*bg[y0*cols+x1])+dy*((1-dx)*bg[y1*cols+x0]+dx*bg[y1*cols+x1]);
+    const contrast=paper-luma[p];
+    let v=255-Math.min(255,Math.max(0,(contrast-34)*2.45));
+    if(v>229||safe||x<cropPadX||x>=w-cropPadX||y<cropPadY||y>=h-cropPadY)v=255;
+    d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
+   }
+  }
+  return {image:out,cleanedAreas:working,usedZones:zones.length,structured};
  }
- const openPhoto=async e=>{
-  const f=e.target.files?.[0];e.target.value='';if(!f)return;
-  const current=++rev;clearTimeout(timer);ready=original=scan=cleaned=null;
-  $('wholeSave').disabled=true;$('wholeResults').classList.add('hidden');status('Opening your photo…');
-  const url=URL.createObjectURL(f);
+
+ let pages=[], active=null, action=false, ready=null, reviewMode=false, viewSerial=0, ocrLib=null;
+ const ui=(id)=>$(id), pageLabel=()=>pages.length+' page'+(pages.length===1?'':'s');
+ const keepControls=['wholeCamera','wholeFile','wbFormat','wbPrint','wbClean','wbReview','wbBuild','wbInk'];
+ function localUrl(b){return URL.createObjectURL(b)}
+ function invalidate(){ready=null;ui('wbSend').disabled=true;}
+ function turnBusy(on){
+  action=on;keepControls.forEach(id=>ui(id).disabled=on);
+  drawList();syncButtons();
+ }
+ function syncButtons(){
+  ui('wbClean').disabled=action||!active;ui('wbReview').disabled=action||!pages.length;
+  ui('wbCompare').disabled=action||!active;ui('wbBuild').disabled=action||!pages.length;
+  ui('wbSend').disabled=action||!ready;
+ }
+ function addFiles(fs){
+  const room=15-pages.length, arr=Array.from(fs).filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)).slice(0,room);
+  if(!arr.length){status(room?'Choose a photo to add.':'This session holds up to 15 pages.');return;}
+  const list=arr.map(f=>({file:f,scan:null,OCR:null,ocrText:null,approved:false,config:null,original:false}));
+  pages.push(...list);invalidate();selectPage(list[0]);
+  buildOne(list[0],true);
+ }
+ function drawList(){
+  const ul=ui('wbPages');ul.replaceChildren();
+  pages.forEach((p,i)=>{
+   const box=document.createElement('li'),name=document.createElement('button');
+   name.type='button';name.className='btn '+(active===p?'':'secondary');
+   name.textContent='Page '+(i+1)+(p.approved?' ✓':'');name.title=p.file.name;
+   name.setAttribute('aria-pressed',String(active===p));name.onclick=()=>selectPage(p);name.disabled=action;
+   const toggle=(title,caption,disabled,job)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=caption;b.className='btn secondary';b.setAttribute('aria-label',title+' page '+(i+1));b.disabled=action||disabled;b.onclick=job;return b;
+   };
+   box.append(name,toggle('Move up','↑',i===0,()=>move(p,-1)),toggle('Move down','↓',i===pages.length-1,()=>move(p,1)),toggle('Remove','×',false,()=>remove(p)));ul.appendChild(box);
+  });
+  $('wholeResults').classList.toggle('hidden',!pages.length);
+ }
+ function move(p,delta){
+  if(action)return;const i=pages.indexOf(p);pages.splice(i,1);pages.splice(i+delta,0,p);invalidate();drawList();
+ }
+ function remove(p){
+  if(action)return;const index=pages.indexOf(p);pages.splice(index,1);invalidate();
+  if(active===p)selectPage(pages[Math.min(index,pages.length-1)]||null);else drawList();
+ }
+ function selectPage(p){
+  active=p;drawList();showReview();syncButtons();
+  if(p)showPage(p);else{cv.width=cv.height=1;status('Choose a worksheet photo to start.');}
+ }
+ async function showPage(p){
+  const v=++viewSerial,b=p.original?p.file:(p.scan||p.file),url=localUrl(b);
+  ui('wbCompare').textContent=p.original?'Show clean preview':'Show original';
   try{
-   const image=await loadImage(url);if(current!==rev)return;
-   const w=image.naturalWidth,h=image.naturalHeight;if(!w||!h)throw Error('No readable pixels.');
-   const k=Math.min(1,2250/Math.max(w,h),Math.sqrt(4100000/(w*h)));
-   cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));
-   g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(image,0,0,cv.width,cv.height);
-   original=g.getImageData(0,0,cv.width,cv.height);
-   const corners=findPaper(cv);if(corners)scan=squareScan(original,corners);
-   $('wholeAutoCrop').disabled=!scan;$('wholeAutoCrop').checked=!!scan;
-   $('wholeCropStatus').textContent=scan?'Paper edges detected. Turn off auto-crop if the margin is too tight.':'Could not see four clear paper edges. The full photo was kept.';
-   $('wholeResults').classList.remove('hidden');runAgain();
-  }catch(e){if(current===rev)status('Could not open that photo. Try a JPEG or PNG image.');}
+   const im=await loadImage(url);
+   if(v!==viewSerial||active!==p)return;
+   const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight));
+   cv.width=Math.max(1,Math.round(im.naturalWidth*k));cv.height=Math.max(1,Math.round(im.naturalHeight*k));
+   g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
+   ui('wholeView').textContent=p.original?'Original photo':(p.scan?'Clean preview':'Photo preview');
+   ui('wholeCropStatus').textContent=p.note||'';
+  }catch(e){if(v===viewSerial)status('Could not open that preview. Try a JPEG or PNG.');}
   finally{URL.revokeObjectURL(url);}
- };
- photoFiles.onchange=$('wholeCamera').onchange=openPhoto;
- $('wholeAutoCrop').onchange=()=>runAgain();
- $('wholeCompare').onclick=()=>{showOriginal=!showOriginal;paint();};
- $('wholeInk').onchange=()=>runAgain();
- $('wholePencil').onchange=()=>runAgain();
- $('wholeFormat').onchange=()=>runAgain(false);
- $('wholeSave').onclick=async()=>{
-  if(!ready)return;
-  const outcome=await shareSingleFile(ready);
-  if(outcome==='downloaded')status('One file downloaded. Check Safari Downloads or the Files app.');
- };
- showWhole();
+ }
+ function raster(frame){
+  const c=document.createElement('canvas');c.width=frame.width;c.height=frame.height;c.getContext('2d').putImageData(frame,0,0);return c;
+ }
+ function makeScanBlob(c){return new Promise((ok,bad)=>c.toBlob(b=>b?ok(b):bad(Error('Could not save the page.')),'image/png'));}
+ async function readFrame(p){
+  const url=localUrl(p.file);
+  try{
+   const im=await loadImage(url);const w=im.naturalWidth,h=im.naturalHeight;
+   if(!w||!h)throw Error('The photo is empty.');
+   const k=Math.min(1,1850/Math.max(w,h),Math.sqrt(3000000/(w*h)));
+   const src=document.createElement('canvas');src.width=Math.max(1,Math.round(w*k));src.height=Math.max(1,Math.round(h*k));
+   const x=src.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,src.width,src.height);x.drawImage(im,0,0,src.width,src.height);
+   const frame=x.getImageData(0,0,src.width,src.height), edges=findPaper(src), scan=edges&&squareScan(frame,edges);
+   return {frame:scan||frame,cropped:!!scan};
+  }finally{URL.revokeObjectURL(url);}
+ }
+ function getOCR(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  if(!ocrLib){
+   ocrLib=new Promise((ok,bad)=>{
+    const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    const timer=setTimeout(()=>{s.remove();bad(Error('Text recognition could not load.'));},17000);
+    s.onload=()=>{clearTimeout(timer);window.Tesseract?ok(window.Tesseract):bad(Error('Text recognition could not start.'));};
+    s.onerror=()=>{clearTimeout(timer);s.remove();bad(Error('Text recognition needs a connection to load.'));};document.head.append(s);
+   }).catch(e=>{ocrLib=null;throw e;});
+  }return ocrLib;
+ }
+ let worker=null;
+ async function recognition(im){
+  if(!worker){const t=await getOCR();worker=await t.createWorker('eng',1);}
+  await worker.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'});
+  const result=await worker.recognize(raster(im),{}, {blocks:true,text:true,tsv:false});
+  return {lines:ocrLines(result.data),text:result.data.text||''};
+ }
+ async function stopOCR(){
+  const old=worker;worker=null;if(old)try{await old.terminate();}catch{}
+ }
+ async function processPage(p,force=false){
+  const mode=ui('wbPrint').value,ink=ui('wbInk').value,key=mode+':'+ink;
+  if(!force&&p.scan&&p.config===key)return;
+  const {frame,cropped}=await readFrame(p);const base=cleanPage(frame,ink,false).out;
+  let cleaned=base,note=cropped?'Page edges detected and straightened.':'Page edges not confirmed. Full photo kept.';
+  if(mode==='fresh'){
+   if(!cropped)note+=' Check the margins before saving.';
+   let lines=[];
+   try{
+    const read=await recognition(base);lines=read.lines;
+   }catch{note+=' Text recognition unavailable. No answer areas erased.';}
+   const res=freshScan(base,lines);cleaned=res.image;
+   note+=res.usedZones?' Check the printed questions, fractions and figures before saving.':' Fresh paper applied. No answer areas confidently detected.';
+  }
+  p.scan=await makeScanBlob(raster(cleaned));p.note=note;p.config=key;p.ocrText=null;p.approved=false;
+ }
+ async function buildOne(p,force){
+  if(action||!p)return;
+  turnBusy(true);invalidate();status('Preparing page '+(pages.indexOf(p)+1)+'…');
+  try{await processPage(p,force);p.original=false;await showPage(p);status('Preview ready. Add another page or choose an export.');}
+  catch(e){status(e.message||'Could not prepare the page.');}
+  finally{await stopOCR();turnBusy(false);showReview();}
+ }
+ async function fileImage(b){
+  return new Promise((ok,bad)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=()=>bad(Error('Could not include reference scan.'));reader.readAsDataURL(b);});
+ }
+ async function prepareText(){
+  if(action||!pages.length)return;
+  turnBusy(true);invalidate();reviewMode=true;ui('wbFormat').value='word';
+  try{
+   for(const [i,p] of pages.entries()){
+    status('Reading text on page '+(i+1)+' of '+pages.length+'…');
+    await processPage(p);
+    if(p.ocrText!==null)continue;
+    const url=localUrl(p.scan);
+    try{
+     const im=await loadImage(url),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
+     const x=c.getContext('2d');x.drawImage(im,0,0);const read=await recognition(x.getImageData(0,0,c.width,c.height));
+     p.ocrText=read.text.trim();p.approved=false;
+    }finally{URL.revokeObjectURL(url);}
+   }
+   status('Check the Word text on each page. Compare numbers, fractions and units with the scan.');
+  }catch(e){status('Could not read every page: '+e.message+'. PDF export is still available.');}
+  finally{await stopOCR();turnBusy(false);showReview();}
+ }
+ function showReview(){
+  const show=!!active&&reviewMode&&ui('wbFormat').value==='word';
+  ui('wbReviewPanel').classList.toggle('hidden',!show);
+  if(show){ui('wbText').value=active.ocrText??'';ui('wbApproved').checked=active.approved;}
+ }
+ function docTextParts(line,D){
+  // Only typeset fractions explicitly entered in the reviewed text as [[n/d]].
+  return line.split(/(\[\[\d+\/\d+\]\])/).filter(Boolean).map(t=>{
+   const f=t.match(/^\[\[(\d+)\/(\d+)\]\]$/);
+   if(!f)return new D.TextRun({text:t,font:'Arial',size:22});
+   return new D.Math({children:[new D.MathFraction({numerator:[new D.MathRun(f[1])],denominator:[new D.MathRun(f[2])]})]});
+  });
+ }
+ async function wordDoc(list,includeReference){
+  const D=await loadEngine('word'),body=[];
+  for(const [i,p] of list.entries()){
+   const pText=p.ocrText.replace(/\r/g,'').split('\n');
+   for(const [j,line] of pText.entries()){
+    body.push(new D.Paragraph({pageBreakBefore:i>0&&j===0,spacing:{before:0,after:line.trim()?55:115},children:docTextParts(line,D)}));
+   }
+   if(includeReference){
+    const url=localUrl(p.scan);
+    try{
+     const im=await loadImage(url),k=Math.min(660/im.naturalWidth,930/im.naturalHeight);
+     const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
+     body.push(new D.Paragraph({pageBreakBefore:true,children:[new D.ImageRun({type:'jpg',data:jpegBytes(c.toDataURL('image/jpeg',.93)),transformation:{width:Math.round(k*im.naturalWidth),height:Math.round(k*im.naturalHeight)},altText:{name:'Reference scan',title:'Printed layout',description:'Worksheet reference page with original figures and fractions.'}})]}));
+    }finally{URL.revokeObjectURL(url);}
+   }
+  }
+  return D.Packer.toBlob(new D.Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:920,bottom:920,left:900,right:900}}},children:body}]}));
+ }
+ async function buildBundle(){
+  if(action||!pages.length)return;
+  const f=ui('wbFormat').value,key=ui('wbPrint').value+':'+ui('wbInk').value;
+  if(f==='word'){
+   const bad=pages.find(p=>!p.approved||!p.ocrText?.trim()||p.config!==key);
+   if(bad){reviewMode=true;selectPage(bad);status('Review and confirm the editable text for every page before exporting Word.');return;}
+  }
+  invalidate();turnBusy(true);
+  try{
+   let blob;
+   if(f==='pdf'){
+    for(const [i,p] of pages.entries()){status('Preparing page '+(i+1)+' of '+pages.length+'…');await processPage(p);}
+    const urls=pages.map(p=>localUrl(p.scan));
+    try{blob=await makePdf(urls.map(url=>({url})));}finally{urls.forEach(url=>URL.revokeObjectURL(url));}
+   }else{status('Building your editable Word file…');blob=await wordDoc(pages,ui('wbReference').checked);}
+   const name=f==='pdf'?'Worksheet_Studio_Scans.pdf':'Worksheet_Studio_Editable.docx';
+   ready=new File([blob],name,{type:f==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+   status(pageLabel()+' prepared. Share / Save one file.');
+  }catch(e){status('Could not export: '+e.message);}
+  finally{await stopOCR();turnBusy(false);showReview();}
+ }
+ ['wholeFile','wholeCamera'].forEach(id=>ui(id).onchange=e=>{const fs=Array.from(e.target.files);e.target.value='';if(!action)addFiles(fs);});
+ ui('wbCompare').onclick=()=>{if(active){active.original=!active.original;showPage(active);}};
+ ui('wbClean').onclick=()=>buildOne(active,true);
+ ui('wbReview').onclick=prepareText;
+ ui('wbBuild').onclick=buildBundle;
+ ui('wbFormat').onchange=()=>{invalidate();showReview();};
+ ui('wbPrint').onchange=ui('wbInk').onchange=()=>{invalidate();pages.forEach(p=>p.approved=false);if(active)buildOne(active,true);};
+ ui('wbReference').onchange=invalidate;
+ ui('wbText').oninput=()=>{if(active){active.ocrText=ui('wbText').value;active.approved=false;ui('wbApproved').checked=false;invalidate();}};
+ ui('wbApproved').onchange=()=>{if(active){active.ocrText=ui('wbText').value;active.approved=ui('wbApproved').checked&&!!active.ocrText.trim();ui('wbApproved').checked=active.approved;invalidate();drawList();}};
+ ui('wbSend').onclick=async()=>{if(!ready||action)return;const result=await shareSingleFile(ready);if(result==='downloaded')status('One file downloaded. Check Safari Downloads or Files.');};
+ showWhole();syncButtons();
+
 })();
 
 </script></body></html>
